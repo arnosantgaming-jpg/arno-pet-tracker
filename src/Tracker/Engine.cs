@@ -57,6 +57,7 @@ public sealed class Engine
     public RecentList Recent { get; } = new();
     public FarmingSession Session { get; } = new();
     public Merchant Merchant { get; }
+    public DamageMeter Damage { get; } = new();
     public Settings Settings => state.Settings;
     public SavedProfile Profile { get; private set; } = null!;
     public IReadOnlyList<SavedProfile> Profiles => state.Profiles;
@@ -100,6 +101,7 @@ public sealed class Engine
         Gaps++;
         Collection.Interrupt();
         Session.Interrupt();
+        Damage.Interrupt();
         World.Clear();
         held.Clear();
         holdingSince = null;
@@ -209,8 +211,14 @@ public sealed class Engine
             case PositionReport report:
                 World.Seen(report.Entity, now);
                 break;
-            case SkillHit hit when LocalEntity is int local:
-                World.Hit(hit.Actor, hit.Target, local, now);
+            case SkillHits skill:
+                foreach (var hit in skill.Hits)
+                {
+                    Damage.Hit(hit.Actor, hit.Damage, now, TimeSpan.FromSeconds(state.Settings.MeterQuietSeconds));
+                    if (LocalEntity is int local)
+                        World.Hit(hit.Actor, hit.Target, local, now);
+                }
+
                 break;
             case EntityRemoved removed:
                 if (World.Removed(removed.Entity, removed.Died) is { } kill && LocalEntity != null)
@@ -310,6 +318,7 @@ public sealed class Engine
         Load(profile);
         Recent.Clear();
         Session.Reset();
+        Damage.Reset();
         Merchant.Clear();
         dirty = true;
     }

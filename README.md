@@ -22,6 +22,9 @@ account at risk — read [LEGAL.md](LEGAL.md).
   server positions after skills and hits, or a steady estimate from nearby creatures.
   Your marker is an arrow pointing your camera, read from the view cone on the in-game
   minimap; the mini-map can turn with it (hover → N / ↻) or stay north up.
+- **Damage meter:** damage per second for this fight and the session, ranked per
+  character, from the hits the game reports. Damage over time is not counted yet, and
+  other characters and summons show as numbered players.
 - **No relog needed:** started mid-session it recognises your character from game
   traffic; one login with the tracker running syncs exact soul totals.
 
@@ -96,7 +99,8 @@ work as reference:
 - **[SkeeveAN/Aion-DPS-Meter](https://github.com/SkeeveAN/Aion-DPS-Meter)** (MIT) —
   position, zone and movement layouts, map tiles, spawn data and map calibration.
 - **[taengu/A2Tools-DPS-Meter](https://github.com/taengu/A2Tools-DPS-Meter)** (GPL-3.0)
-  — the KDE window-rule approach for overlays above fullscreen games.
+  — the skill hit layout, and the KDE window-rule approach for overlays above
+  fullscreen games.
 
 Details: [NOTICE](NOTICE) and [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 Game names and art belong to NCSOFT.

@@ -57,6 +57,17 @@ tracker.Show();
 Save(tracker, "tracker.png");
 Check(Text(tracker).Contains("Dratona") && Text(tracker).Contains("43/75") && Text(tracker).Contains("Session: 5 souls"), "tracker lists recent pets with souls and the session");
 
+foreach (var (actor, damage, seconds) in new[] { (4242, 18_400, 0), (9001, 12_100, 1), (4242, 22_750, 3), (9002, 6_300, 4), (4242, 19_900, 6) })
+    engine.Damage.Hit(actor, damage, now.AddSeconds(seconds), TimeSpan.FromSeconds(8));
+tracker.OpenMeter();
+var meter = tracker.Meter!;
+Save(meter, "meter.png");
+Check(Text(meter).Contains("Player 9001") && Text(meter).Contains("0:06 in combat"), "meter ranks everyone by damage and shows the fight's length");
+engine.Damage.Reset();
+meter.Refresh();
+Check(Text(meter).Contains("appears here"), "meter empties on reset");
+meter.Close();
+
 var finder = new FinderWindow(state, maps);
 finder.Show();
 finder.GetVisualDescendants().OfType<TextBox>().First().Text = "Dratona";

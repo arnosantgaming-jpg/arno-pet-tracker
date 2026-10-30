@@ -26,6 +26,7 @@ public sealed class TrackerWindow : Window
     SettingsWindow? settings;
     MiniMapWindow? miniMap;
     FullMapWindow? fullMap;
+    MeterWindow? meter;
     string rendered = "";
     bool refreshing;
 
@@ -45,6 +46,7 @@ public sealed class TrackerWindow : Window
         actions.Children.Add(Ui.Button("Find a pet", () => Open(ref finder, () => new FinderWindow(app, maps))));
         actions.Children.Add(Ui.Button("Mini-map", OpenMiniMap));
         actions.Children.Add(Ui.Button("Map", OpenFullMap));
+        actions.Children.Add(Ui.Button("Damage", OpenMeter, "Damage per second, this fight and this session"));
         actions.Children.Add(Ui.Button("Settings", () => Open(ref settings, () => new SettingsWindow(app, maps, this))));
 
         recent = Ui.Button("Recent", () => app.Engine.ChangeSettings(s => s.Mode = "Recent"), "Pets you just earned souls for");
@@ -81,7 +83,7 @@ public sealed class TrackerWindow : Window
         app.Noticed += Notice;
         Closed += (_, _) =>
         {
-            foreach (Window? w in new Window?[] { finder, settings, miniMap, fullMap })
+            foreach (Window? w in new Window?[] { finder, settings, miniMap, fullMap, meter })
                 w?.Close();
         };
         Refresh();
@@ -119,6 +121,7 @@ public sealed class TrackerWindow : Window
     public void SetMiniMapShape(bool round) => miniMap?.ApplyShape(round);
     public MiniMapWindow? MiniMap => miniMap;
     public FullMapWindow? FullMap => fullMap;
+    public MeterWindow? Meter => meter;
 
     public void OpenFullMap()
     {
@@ -130,6 +133,18 @@ public sealed class TrackerWindow : Window
         }
 
         fullMap.Activate();
+    }
+
+    public void OpenMeter()
+    {
+        if (meter == null)
+        {
+            meter = new MeterWindow(app);
+            meter.Closed += (_, _) => meter = null;
+            meter.Show();
+        }
+
+        meter.Activate();
     }
 
     void Notice(Notice notice)

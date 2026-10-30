@@ -37,6 +37,8 @@ public sealed class Settings
     public bool MerchantSuggestions { get; set; } = true;
     /// <summary>New characters join the active account's collection automatically.</summary>
     public bool NewCharactersJoin { get; set; } = true;
+    /// <summary>Seconds without a hit that end a fight on the damage meter.</summary>
+    public int MeterQuietSeconds { get; set; } = 8;
 
     public void Normalize()
     {
@@ -46,6 +48,7 @@ public sealed class Settings
         NearbyStaleSeconds = Math.Clamp(NearbyStaleSeconds, 10, 600);
         RowLimit = Math.Clamp(RowLimit, 1, 20);
         PinLimit = Math.Clamp(PinLimit, 1, 5);
+        MeterQuietSeconds = Math.Clamp(MeterQuietSeconds, 3, 60);
         Pins = Pins.Where(GameData.Instance.IsPet).Distinct().Take(PinLimit).ToList();
     }
 }

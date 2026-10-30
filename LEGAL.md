@@ -10,7 +10,8 @@ AION 2 identify the game it is meant to work with.
 ## Game rules and account risk
 
 The tracker observes the game's incoming network traffic locally, and can read the
-pixels of the in-game minimap from the game window, to display pet information. It
+pixels of the in-game minimap from the game window, to display pet and damage
+information. It
 does not read or change game memory, send anything to the game, or automate combat,
 movement or farming. That does not establish permission to use it under the game's
 terms.

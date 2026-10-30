@@ -47,6 +47,9 @@ public sealed class SettingsWindow : Window
         }));
         panel.Children.Add(Ui.Note("Reads only the minimap corner of the game window (about 5% of one CPU core). Verteron, Altgard and the Abyss."));
 
+        panel.Children.Add(Ui.Heading("Damage meter"));
+        panel.Children.Add(Number("A fight ends after seconds without a hit", s.MeterQuietSeconds, 3, 60, v => engine.ChangeSettings(x => x.MeterQuietSeconds = v)));
+
         panel.Children.Add(Ui.Heading("Account"));
         var name = new TextBox { Text = engine.Profile.Name };
         name.LostFocus += (_, _) =>
@@ -77,13 +80,13 @@ public sealed class SettingsWindow : Window
             var kdeNote = Ui.Note("");
             try
             {
-                kdeNote.Text = KdeWindowRules.Installed() ? "KDE window rules are installed." : "Adds two KDE window rules so the tracker and mini-map stay above a fullscreen game.";
+                kdeNote.Text = KdeWindowRules.Installed() ? "KDE window rules are installed." : "Adds KDE window rules so the tracker, mini-map and damage meter stay above a fullscreen game.";
             }
             catch (Exception)
             {
             }
 
-            panel.Children.Add(Ui.Button("Keep tracker and mini-map above the game (KDE)", () =>
+            panel.Children.Add(Ui.Button("Keep tracker, mini-map and damage meter above the game (KDE)", () =>
             {
                 try
                 {

@@ -12,7 +12,7 @@ namespace ArnoA2.App;
 public static class KdeWindowRules
 {
     const string Class = "arno-pet-tracker";
-    public const string TrackerTitle = "Arno's Pet Tracker", MiniMapTitle = "Arno's Pet Tracker · mini-map";
+    public const string TrackerTitle = "Arno's Pet Tracker", MiniMapTitle = "Arno's Pet Tracker · mini-map", MeterTitle = "Arno's Pet Tracker · damage";
     static readonly (string Group, (string Key, string Value)[] Entries)[] Rules =
     {
         ("arno-pet-tracker-minimap", new[]
@@ -31,6 +31,15 @@ public static class KdeWindowRules
             ("wmclass", Class), ("wmclassmatch", "1"), ("wmclasscomplete", "false"),
             ("title", TrackerTitle), ("titlematch", "1"),
             ("layer", "overlay"), ("layerrule", "2"), ("above", "true"), ("aboverule", "2")
+        }),
+        ("arno-pet-tracker-meter", new[]
+        {
+            ("Description", "Arno's Pet Tracker damage meter above fullscreen games (added by Arno's Pet Tracker)"),
+            ("wmclass", Class), ("wmclassmatch", "1"), ("wmclasscomplete", "false"),
+            ("title", MeterTitle), ("titlematch", "1"),
+            ("layer", "overlay"), ("layerrule", "2"), ("above", "true"), ("aboverule", "2"),
+            ("acceptfocus", "false"), ("acceptfocusrule", "2"),
+            ("skipswitcher", "true"), ("skipswitcherrule", "2"), ("skiptaskbar", "true"), ("skiptaskbarrule", "2")
         })
     };
 
